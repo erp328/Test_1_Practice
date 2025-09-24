@@ -38,6 +38,6 @@ public class Bear extends Mammal{
      * @return a deep copy of this object
      */
     public Object clone(){
-        return null;
+        return new Bear(this.getTag(), this.getName(), this.getWeight(), this.getGestation(), this.getHibernation());
     }
 }

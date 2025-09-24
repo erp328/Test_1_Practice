@@ -71,7 +71,18 @@ public class Test{
      * if the tag does not match the regex, throw Exception, handle the exception, and return false
      */
     public static boolean checkTag(String tag){
-     return false;
+        try {
+            if (tag.matches("[A-Z]{2}-\\d{4}")) {
+                return true;
+            }
+            else {
+                throw new Exception();
+            }
+        }
+        catch (Exception e) {
+            System.out.println(String.format("Invalid TAG: %s. Must have 2 letters followed by 4 digits", tag));
+            return false;
+        }
     }
     /**
      * reads the attributes of the animal from filename, 
@@ -81,9 +92,6 @@ public class Test{
      * @param filename the filename of the file to read from
      * @return the number of animals read and stored in list
      */
-    public static int readAnimals(Animal[] list, String filename){
-        return 0;
-    }
     /**
      * prints the list of animals sorted by weight
      * @param list the list of animals to be sorted
@@ -103,7 +111,17 @@ public class Test{
      */
     public static void printFlying(Animal[] list, int size){
         System.out.printf("%-15s\t%-20s\t%s\n", "Type", "Name", "Flying Speed (mph)");
-        
+        for(int i=0; i<size; i++){
+            if (list[i] instanceof Bat) {
+                System.out.println(String.format("%-15s\t%-20s\t%s\n", "Bat", list[i].getName(), ((Bat) list[i]).getFlyingSpeed()));
+            }
+            else if (list[i] instanceof BlueJay) {
+                System.out.println(String.format("%-15s\t%-20s\t%s\n", "Blue Jay", list[i].getName(), ((BlueJay) list[i]).getFlyingSpeed()));
+            }
+            else if (list[i] instanceof HummingBird) {
+                System.out.println(String.format("%-15s\t%-20s\t%s\n", "Humming Bird", list[i].getName(), ((HummingBird) list[i]).getFlyingSpeed()));
+            }
+        }
     }
     /**
      * Method to clone 4 randomly selected animals and change some of their attributes
@@ -136,5 +154,43 @@ public class Test{
             a.setTag(newTag);
         }
         return a;
+    }
+
+    public static int readAnimals(Animal[] list, String filename) {
+        int count = 0;
+        File file = new File(filename); //create file obj.
+        String[] animal;
+        try {
+            Scanner readFile = new Scanner(file); //create scanner obj.
+            while (readFile.hasNextLine()) {
+                String line = readFile.nextLine();
+                animal = line.split("[:]");
+                switch (animal[0]) {
+                    case "Bat" : 
+                        list[count] = new Bat(animal[1], animal[2], Double.parseDouble(animal[3]), Integer.parseInt(animal[4]), Integer.parseInt(animal[5]));
+                        count++;
+                        break;
+                    case "Blue Jay" :
+                        list[count] = new BlueJay(animal[1], animal[2], Double.parseDouble(animal[3]), Integer.parseInt(animal[4]), Integer.parseInt(animal[5]));
+                        count++;
+                        break;
+                    case "Humming Bird" :
+                        list[count] = new HummingBird(animal[1], animal[2], Double.parseDouble(animal[3]), Integer.parseInt(animal[4]), Integer.parseInt(animal[5]));
+                        count++;
+                        break;
+                    case "Bear" :
+                        list[count] = new Bear(animal[1], animal[2], Double.parseDouble(animal[3]), Integer.parseInt(animal[4]), Integer.parseInt(animal[5]));
+                        count++;
+                        break;
+                    default :    
+                        break;
+                }
+            }
+        }
+        catch(FileNotFoundException e) {
+            System.out.println(String.format("No file with name ( %s ) found", filename));
+        }
+
+        return count;
     }
 }

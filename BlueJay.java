@@ -25,7 +25,7 @@ public class BlueJay extends Bird{
      * @return a deep copy of this object
      */
     public Object clone(){
-        return null;
+        return new BlueJay(this.getTag(), this.getName(), this.getWeight(), this.getIncubation(), this.getFlyingSpeed());
     }
     /**
      * Implementation of flies() from the interface CanFly

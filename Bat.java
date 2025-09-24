@@ -37,14 +37,15 @@ public class Bat extends Mammal implements CanFly{
      * Method to clone a Bat object
      * @return a deep copy of this object
      */
-    public Object clone(){
-        return null;
-    }
     /**
      * Implementation of flies from the interface CanFly
      * @return formatted string with the type, name, and flying speed of the bat
      */
     public String flies(){
         return String.format("%-15s\t%-20s\t%-10d", "Bat", getName(), getFlyingSpeed());
+    }
+
+    public Object clone() {
+        return new Bat(this.getTag(), this.getName(), this.getWeight(), this.getGestation(), this.getFlyingSpeed());
     }
 }

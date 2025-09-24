@@ -25,7 +25,7 @@ public class HummingBird extends Bird{
      * @return a deep copy of this object
      */
     public Object clone(){
-        return null;
+        return new HummingBird(this.getTag(), this.getName(), this.getWeight(), this.getIncubation(), this.getFlyingSpeed());
     }
     /**
      * Implements the method flies from the interface CanFly

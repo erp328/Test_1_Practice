@@ -1,7 +1,7 @@
 /**
  * Abstract class Animal
  */
-public abstract class Animal{
+public abstract class Animal implements Comparable<Animal>, Cloneable{
     // Data members
     private String tag;
     private String name;
@@ -80,4 +80,19 @@ public abstract class Animal{
         }
         return s;
     }
+
+    //order Animals by weight
+    public int compareTo(Animal a) {
+        if (getWeight() < a.getWeight()) {
+            return -1;
+        }
+        else if (getWeight() == a.getWeight()) {
+            return 0;
+        }
+        else {
+            return 1;
+        }
+    }
+
+    public abstract Object clone();
 }
